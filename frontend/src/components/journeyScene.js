@@ -12,11 +12,11 @@ export function mountScene(host){
   renderer.setClearAlpha(0);
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.3;
+  renderer.toneMappingExposure=1.08;
   host.appendChild(renderer.domElement);
   host.dataset.renderer='webgl';
   const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment();
-  const env=pmrem.fromScene(room,.045);scene.environment=env.texture;scene.environmentIntensity=1.35;
+  const env=pmrem.fromScene(room,.045);scene.environment=env.texture;scene.environmentIntensity=.88;
   room.dispose();pmrem.dispose();
   const root=new T.Group(),core=new T.Group();scene.add(root);root.add(core);
   function mesh(geometry,material,position=[0,0,0],parent=root){const m=new T.Mesh(geometry,material);m.position.set(...position);parent.add(m);return m;}
@@ -27,11 +27,11 @@ export function mountScene(host){
     const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
     const t=T.MathUtils.clamp((y+2.05)/4.1,0,1);
     const wave=T.MathUtils.clamp((x+z)*.12+.5,0,1);
-    color.copy(violet).lerp(blue,wave*.48).lerp(mint,Math.pow(t,.78));
+    color.copy(violet).lerp(blue,wave*.22).lerp(mint,Math.pow(t,1.25));
     colors[i*3]=color.r;colors[i*3+1]=color.g;colors[i*3+2]=color.b;
   }
   knotGeometry.setAttribute('color',new T.BufferAttribute(colors,3));
-  const knot=mesh(knotGeometry,new T.MeshStandardMaterial({vertexColors:true,metalness:.77,roughness:.22,emissive:0x251039,emissiveIntensity:.15}),[0,0,0],core);
+  const knot=mesh(knotGeometry,new T.MeshStandardMaterial({vertexColors:true,metalness:.58,roughness:.22,emissive:0x251039,emissiveIntensity:.15}),[0,0,0],core);
   knot.rotation.set(.2,.35,-.4);
   const ringMaterial=(color,opacity)=>new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false});
   const orbit=new T.Group();root.add(orbit);
@@ -54,7 +54,7 @@ export function mountScene(host){
   root.add(stars);
   scene.add(new T.HemisphereLight(0xece6ff,0x101028,1.35));
   function light(c,i,x,y,z){const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l);}
-  light(0xf4efff,3.5,2,5,5);light(0x9f46ff,2.9,-4,-1,2);light(0x35ffbf,4.1,3,1,-3);
+  light(0xf4efff,2.3,2,5,5);light(0x9f46ff,2.7,-4,-1,2);light(0x35ffbf,3.5,3,1,-3);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let tx=0,ty=0,x=0,y=0,scroll=0,frame=0,visible=true,disposed=false;
   function pointer(e){if(reduced.matches)return;const r=host.getBoundingClientRect();tx=T.MathUtils.clamp((e.clientX-r.left-r.width/2)/Math.max(1,r.width*.7),-1,1);ty=T.MathUtils.clamp((e.clientY-r.top-r.height/2)/Math.max(1,r.height*.7),-1,1);}
