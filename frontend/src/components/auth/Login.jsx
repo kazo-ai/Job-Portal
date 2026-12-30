@@ -43,7 +43,7 @@ const Login = () => {
             }
         } catch (error) {
             console.log(error);
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || "Could not reach the server. Please try again.");
         } finally {
             dispatch(setLoading(false));
         }
@@ -64,7 +64,7 @@ const Login = () => {
                         <Input
                             type="email"
                             value={input.email}
-                            name="email"
+                            name="email" required autoComplete="email"
                             onChange={changeEventHandler}
                             placeholder="Email"
                         />
@@ -75,7 +75,7 @@ const Login = () => {
                         <Input
                             type="password"
                             value={input.password}
-                            name="password"
+                            name="password" required autoComplete="current-password"
                             onChange={changeEventHandler}
                             placeholder="Password"
                         />
@@ -85,7 +85,7 @@ const Login = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role"
+                                    name="role" required
                                     value="student"
                                     checked={input.role === 'student'}
                                     onChange={changeEventHandler}
@@ -96,7 +96,7 @@ const Login = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role"
+                                    name="role" required
                                     value="recruiter"
                                     checked={input.role === 'recruiter'}
                                     onChange={changeEventHandler}

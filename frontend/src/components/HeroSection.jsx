@@ -1,41 +1,35 @@
-import React, { useState } from 'react'
-import { Button } from './ui/button'
-import { Search } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react';
+import { Search, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { setSearchedQuery } from '@/redux/jobSlice';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const HeroSection = () => {
-    const [query, setQuery] = useState("");
+    const [query, setQuery] = useState('');
     const dispatch = useDispatch();
     const navigate = useNavigate();
-
-    const searchJobHandler = () => {
-        dispatch(setSearchedQuery(query));
-        navigate("/browse");
-    }
-
+    const host = useRef(null);
+    useEffect(()=>{let disposed=false,cleanup;import('./journeyScene').then(({mountScene})=>{if(!disposed&&host.current)cleanup=mountScene(host.current,'job')}).catch(()=>{if(host.current)host.current.dataset.renderer='fallback'});return()=>{disposed=true;cleanup?.()}},[]);
+    const searchJobHandler = (e) => { e.preventDefault(); dispatch(setSearchedQuery(query.trim())); navigate('/browse'); };
     return (
-        <div className='text-center'>
-            <div className='flex flex-col gap-5 my-10'>
-                <span className=' mx-auto px-4 py-2 rounded-full bg-gray-100 text-[#F83002] font-medium'>No. 1 Job Hunt Website</span>
-                <h1 className='text-5xl font-bold'>Search, Apply & <br /> Get Your <span className='text-[#6A38C2]'>Dream Jobs</span></h1>
-                <p>Anyone Who Tries to Make Everyone Happy is Admirable</p>
-                <div className='flex w-[40%] shadow-lg border border-gray-200 pl-3 rounded-full items-center gap-4 mx-auto'>
-                    <input
-                        type="text"
-                        placeholder='Find your dream jobs'
-                        onChange={(e) => setQuery(e.target.value)}
-                        className='outline-none border-none w-full'
-
-                    />
-                    <Button onClick={searchJobHandler} className="rounded-r-full bg-[#6A38C2]">
-                        <Search className='h-5 w-5' />
-                    </Button>
-                </div>
+        <section className="job-hero shell" aria-labelledby="job-hero-heading">
+            <div className="job-hero-copy">
+                <p className="overline"><span className="dot"/> CAREERS & OPPORTUNITIES</p>
+                <h1 id="job-hero-heading">Move your<br/>career <em>forward.</em></h1>
+                <p className="hero-lead">Explore opportunities, find roles that fit your skills, and manage your applications in one place.</p>
+                <form onSubmit={searchJobHandler} className="hero-search">
+                    <Search size={20} aria-hidden="true"/><input aria-label="Job title or keyword" type="search" placeholder="Job title, skill or keyword" value={query} onChange={e=>setQuery(e.target.value)}/>
+                    <button type="submit" className="jp-primary">Find jobs <ArrowRight size={17}/></button>
+                </form>
+                <div className="hero-actions"><Link to="/jobs">Explore all jobs <ArrowUpRight size={16}/></Link><Link to="/signup">Create an account <ArrowUpRight size={16}/></Link></div>
             </div>
-        </div>
-    )
-}
-
-export default HeroSection
+            <div className="career-visual">
+                <div className="career-orbit" aria-hidden="true"/>
+                <div ref={host} className="career-canvas" role="img" aria-label="Interactive 3D career path sculpture: ascending steps and an orbiting sphere."/>
+                <div className="career-fallback" aria-hidden="true"><i/><i/><i/><i/><span>↗</span></div>
+                <div className="visual-label"><span>YOUR NEXT STEP</span><span>Explore · Apply · Grow</span></div>
+            </div>
+        </section>
+    );
+};
+export default HeroSection;

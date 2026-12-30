@@ -1,22 +1,11 @@
-import React from 'react'
-import LatestJobCards from './LatestJobCards';
-import { useSelector } from 'react-redux'; 
-
-// const randomJobs = [1, 2, 3, 4, 5, 6, 7, 8];
-
-const LatestJobs = () => {
-    const {allJobs} = useSelector(store=>store.job);
-   
-    return (
-        <div className='max-w-7xl mx-auto my-20'>
-            <h1 className='text-4xl font-bold'><span className='text-[#6A38C2]'>Latest & Top </span> Job Openings</h1>
-            <div className='grid grid-cols-3 gap-4 my-5'>
-                {
-                    allJobs.length <= 0 ? <span>No Job Available</span> : allJobs?.slice(0,6).map((job) => <LatestJobCards key={job._id} job={job}/>)
-                }
-            </div>
-        </div>
-    )
+import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import Job from './Job';
+import JobFeedState from './JobFeedState';
+import useGetAllJobs from '@/hooks/useGetAllJobs';
+export default function LatestJobs(){
+  const {allJobs}=useSelector(s=>s.job);const {status,retry}=useGetAllJobs();
+  return <section className="shell latest-section" id="latest-jobs"><div className="section-heading"><div><p className="overline">LATEST OPENINGS</p><h2>Find your next opportunity.</h2></div><Link className="text-link" to="/jobs">All jobs <ArrowUpRight size={17}/></Link></div>
+  {status==='ready'&&allJobs.length>0?<div className="job-grid">{allJobs.slice(0,6).map(job=><Job key={job._id} job={job}/>)}</div>:<JobFeedState status={status} retry={retry}/>}</section>
 }
-
-export default LatestJobs

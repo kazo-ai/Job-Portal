@@ -56,7 +56,7 @@ const Signup = () => {
             }
         } catch (error) {
             console.log(error);
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || "Could not reach the server. Please try again.");
         } finally{
             dispatch(setLoading(false));
         }
@@ -78,7 +78,7 @@ const Signup = () => {
                         <Input
                             type="text"
                             value={input.fullname}
-                            name="fullname"
+                            name="fullname" required autoComplete="name"
                             onChange={changeEventHandler}
                             placeholder="Name"
                         />
@@ -88,7 +88,7 @@ const Signup = () => {
                         <Input
                             type="email"
                             value={input.email}
-                            name="email"
+                            name="email" required autoComplete="email"
                             onChange={changeEventHandler}
                             placeholder="Email"
                         />
@@ -98,7 +98,7 @@ const Signup = () => {
                         <Input
                             type="text"
                             value={input.phoneNumber}
-                            name="phoneNumber"
+                            name="phoneNumber" required autoComplete="tel"
                             onChange={changeEventHandler}
                             placeholder="Phone Number"
                         />
@@ -108,7 +108,7 @@ const Signup = () => {
                         <Input
                             type="password"
                             value={input.password}
-                            name="password"
+                            name="password" required autoComplete="new-password"
                             onChange={changeEventHandler}
                             placeholder="Password"
                         />
@@ -118,7 +118,7 @@ const Signup = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role"
+                                    name="role" required
                                     value="student"
                                     checked={input.role === 'student'}
                                     onChange={changeEventHandler}
@@ -129,7 +129,7 @@ const Signup = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role"
+                                    name="role" required
                                     value="recruiter"
                                     checked={input.role === 'recruiter'}
                                     onChange={changeEventHandler}

@@ -1,55 +1,12 @@
-import React from 'react'
-import { Button } from './ui/button'
-import { Bookmark } from 'lucide-react'
-import { Avatar, AvatarImage } from './ui/avatar'
-import { Badge } from './ui/badge'
-import { useNavigate } from 'react-router-dom'
-
-const Job = ({job}) => {
-    const navigate = useNavigate();
-    // const jobId = "lsekdhjgdsnfvsdkjf";
-
-    const daysAgoFunction = (mongodbTime) => {
-        const createdAt = new Date(mongodbTime);
-        const currentTime = new Date();
-        const timeDifference = currentTime - createdAt;
-        return Math.floor(timeDifference/(1000*24*60*60));
-    }
-    
-    return (
-        <div className='p-5 rounded-md shadow-xl bg-white border border-gray-100'>
-            <div className='flex items-center justify-between'>
-                <p className='text-sm text-gray-500'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
-                <Button variant="outline" className="rounded-full" size="icon"><Bookmark /></Button>
-            </div>
-
-            <div className='flex items-center gap-2 my-2'>
-                <Button className="p-6" variant="outline" size="icon">
-                    <Avatar>
-                        <AvatarImage src={job?.company?.logo} />
-                    </Avatar>
-                </Button>
-                <div>
-                    <h1 className='font-medium text-lg'>{job?.company?.name}</h1>
-                    <p className='text-sm text-gray-500'>India</p>
-                </div>
-            </div>
-
-            <div>
-                <h1 className='font-bold text-lg my-2'>{job?.title}</h1>
-                <p className='text-sm text-gray-600'>{job?.description}</p>
-            </div>
-            <div className='flex items-center gap-2 mt-4'>
-                <Badge className={'text-blue-700 font-bold'} variant="ghost">{job?.position} Positions</Badge>
-                <Badge className={'text-[#F83002] font-bold'} variant="ghost">{job?.jobType}</Badge>
-                <Badge className={'text-[#7209b7] font-bold'} variant="ghost">{job?.salary}LPA</Badge>
-            </div>
-            <div className='flex items-center gap-4 mt-4'>
-                <Button onClick={()=> navigate(`/description/${job?._id}`)} variant="outline">Details</Button>
-                <Button className="bg-[#7209b7]">Save For Later</Button>
-            </div>
-        </div>
-    )
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Bookmark, MapPin, BriefcaseBusiness } from 'lucide-react';
+function readSaved(){try{return JSON.parse(localStorage.getItem('jp-saved-ids')||'[]')}catch{return []}}
+export default function Job({job}){
+  const [saved,setSaved]=useState(()=>readSaved().includes(job?._id));
+  const title=job?.title||'Job opening',company=job?.company?.name||'Company';
+  const days=Math.floor((Date.now()-new Date(job?.createdAt).getTime())/86400000);
+  function toggle(){const list=readSaved().filter(id=>id!==job._id);if(!saved)list.push(job._id);try{localStorage.setItem('jp-saved-ids',JSON.stringify(list))}catch{/* storage unavailable */}setSaved(!saved)}
+  return <article className="job-card"><div className="job-card-top"><span className="company-monogram">{job?.company?.logo?<img src={job.company.logo} alt="" loading="lazy"/>:company.slice(0,2).toUpperCase()}</span><div><b>{company}</b><span>{Number.isFinite(days)?days<=0?'Today':days+' days ago':'Posted role'}</span></div><button type="button" className={'bookmark '+(saved?'saved':'')} onClick={toggle} aria-pressed={saved} aria-label={saved?'Remove saved job':'Save job'}><Bookmark size={19} fill={saved?'currentColor':'none'}/></button></div>
+  <h3><Link to={`/description/${job._id}`}>{title}</Link></h3><div className="job-location"><MapPin size={15}/>{job?.location||'Location not specified'}</div><p className="job-description">{job?.description||'View the job details to learn more.'}</p><div className="job-tags">{job?.jobType&&<span><BriefcaseBusiness size={14}/>{job.jobType}</span>}{job?.position!=null&&<span>{job.position} {job.position===1?'position':'positions'}</span>}</div><div className="job-card-bottom"><strong>{job?.salary!=null?`₹${job.salary} LPA`:'Salary not listed'}</strong><Link to={`/description/${job._id}`}>View role <ArrowUpRight size={15}/></Link></div></article>
 }
-
-export default Job

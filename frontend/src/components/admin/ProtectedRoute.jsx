@@ -11,8 +11,9 @@ const ProtectedRoute = ({children}) => {
         if(user === null || user.role !== 'recruiter'){
             navigate("/");
         }
-    },[]);
+    },[user, navigate]);
 
+    if(!user || user.role !== "recruiter") return null;
     return (
         <>
         {children}

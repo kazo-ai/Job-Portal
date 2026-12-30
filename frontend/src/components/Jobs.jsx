@@ -1,63 +1,22 @@
-import React, { useEffect, useState } from 'react'
-import Navbar from './shared/Navbar'
-import FilterCard from './FilterCard'
-import Job from './Job';
+import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { motion } from 'framer-motion';
-
-// const jobsArray = [1, 2, 3, 4, 5, 6, 7, 8];
-
-const Jobs = () => {
-    const { allJobs, searchedQuery } = useSelector(store => store.job);
-    const [filterJobs, setFilterJobs] = useState(allJobs);
-
-    useEffect(() => {
-        if (searchedQuery) {
-            const filteredJobs = allJobs.filter((job) => {
-                return job.title.toLowerCase().includes(searchedQuery.toLowerCase()) ||
-                    job.description.toLowerCase().includes(searchedQuery.toLowerCase()) ||
-                    job.location.toLowerCase().includes(searchedQuery.toLowerCase())
-            })
-            setFilterJobs(filteredJobs)
-        } else {
-            setFilterJobs(allJobs)
-        }
-    }, [allJobs, searchedQuery]);
-
-    return (
-        <div>
-            <Navbar />
-            <div className='max-w-7xl mx-auto mt-5'>
-                <div className='flex gap-5'>
-                    <div className='w-20%'>
-                        <FilterCard />
-                    </div>
-                    {
-                        filterJobs.length <= 0 ? <span>Job not found</span> : (
-                            <div className='flex-1 h-[88vh] overflow-y-auto pb-5'>
-                                <div className='grid grid-cols-3 gap-4'>
-                                    {
-                                        filterJobs.map((job) => (
-                                            <motion.div
-                                                initial={{ opacity: 0, x: 100 }}
-                                                animate={{ opacity: 1, x: 0 }}
-                                                exit={{ opacity: 0, x: -100 }}
-                                                transition={{ duration: 0.3 }}
-                                                key={job?._id}>
-                                                <Job job={job} />
-                                            </motion.div>
-                                        ))
-                                    }
-                                </div>
-                            </div>
-                        )
-                    }
-                </div>
-            </div>
-
-
-        </div>
-    )
+import { Search, SlidersHorizontal } from 'lucide-react';
+import Navbar from './shared/Navbar';
+import Job from './Job';
+import JobFeedState from './JobFeedState';
+import useGetAllJobs from '@/hooks/useGetAllJobs';
+export function JobDirectory({browse=false}){
+  const {allJobs,searchedQuery}=useSelector(s=>s.job);
+  const {status,retry}=useGetAllJobs();
+  const [query,setQuery]=useState(browse?searchedQuery:'');
+  const [location,setLocation]=useState(''),[type,setType]=useState('');
+  const locations=useMemo(()=>[...new Set(allJobs.map(j=>j.location).filter(Boolean))].sort(),[allJobs]);
+  const types=useMemo(()=>[...new Set(allJobs.map(j=>j.jobType).filter(Boolean))].sort(),[allJobs]);
+  const filtered=useMemo(()=>allJobs.filter(j=>[j.title,j.description,j.location,j.company?.name,(j.requirements||[]).join?.(' ')].some(v=>String(v||'').toLowerCase().includes(query.trim().toLowerCase()))&&(!location||j.location===location)&&(!type||j.jobType===type)),[allJobs,query,location,type]);
+  return <><Navbar/><main className="shell directory"><div className="directory-heading"><p className="overline">JOB DIRECTORY</p><h1>{browse?'Search opportunities.':'Explore open roles.'}</h1><p>Search by title, skills, company or location.</p></div>
+    <div className="directory-toolbar"><div className="directory-search"><Search size={20}/><input type="search" aria-label="Search jobs" placeholder="Search jobs" value={query} onChange={e=>setQuery(e.target.value)}/></div><label><SlidersHorizontal size={16}/><select aria-label="Location" value={location} onChange={e=>setLocation(e.target.value)}><option value="">All locations</option>{locations.map(l=><option key={l}>{l}</option>)}</select></label><label><select aria-label="Job type" value={type} onChange={e=>setType(e.target.value)}><option value="">All job types</option>{types.map(t=><option key={t}>{t}</option>)}</select></label><button className="text-link" onClick={()=>{setQuery('');setLocation('');setType('')}}>Clear filters</button></div>
+    {status==='ready'&&<p className="result-count">{filtered.length} {filtered.length===1?'opportunity':'opportunities'}{query&&` for “${query}”`}</p>}
+    {status==='ready'&&filtered.length?<div className="job-grid">{filtered.map(job=><Job key={job._id} job={job}/>)}</div>:<JobFeedState status={status} retry={retry} filtered={!!(query||location||type)}/>}
+  </main></>
 }
-
-export default Jobs
+export default function Jobs(){return <JobDirectory/>}
