@@ -21,7 +21,7 @@ const Navbar = () => {
     }catch(error){toast.error(error.response?.data?.message||'Unable to sign out. Please try again.');}
   }
   return <header className="jp-nav"><div className="shell nav-inner">
-    <Link to={recruiter?'/admin/companies':'/'} className="jp-brand"><span className="jp-logo"><Zap size={22} fill="currentColor" strokeWidth={1.4}/></span>job<span>portal.</span></Link>
+    <Link to={recruiter?'/admin/companies':'/'} className="jp-brand"><span className="jp-logo"><Zap size={22} fill="currentColor" strokeWidth={1.4}/></span>JOB<span>PORTAL<span className="brand-slash">//</span></span></Link>
     <nav className={'jp-navlinks '+(open?'is-open':'')} aria-label="Primary navigation">{links.map(([to,label])=><NavLink key={to} end={to==='/'} to={to} onClick={()=>setOpen(false)}>{label}</NavLink>)}</nav>
     <div className="nav-actions">
       {!user?<><Link className="jp-login" to="/login">Log in</Link><Link className="jp-primary" to="/signup">Sign up <ArrowUpRight size={15}/></Link></>:<Popover><PopoverTrigger asChild><button className="profile-trigger" aria-label="Account menu"><Avatar><AvatarImage src={user?.profile?.profilePhoto} alt=""/><AvatarFallback>{user?.fullname?.slice(0,1)||'U'}</AvatarFallback></Avatar><span>{user?.fullname?.split(' ')[0]||'Account'}</span></button></PopoverTrigger><PopoverContent align="end" className="w-64"><strong>{user?.fullname}</strong><div className="text-sm text-muted-foreground capitalize">{user?.role}</div><div className="flex flex-col mt-3 gap-2">{!recruiter&&<Link to="/profile" className="menu-item"><UserRound size={16}/> My profile</Link>}<button className="menu-item" onClick={logoutHandler}><LogOut size={16}/> Sign out</button></div></PopoverContent></Popover>}

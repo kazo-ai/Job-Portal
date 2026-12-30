@@ -6,7 +6,7 @@ A MERN career and recruitment portal built by Aindrayan Mitra (Kazo).
 
 ## What changed
 
-- A responsive midnight, ultraviolet and electric-mint visual system and an original Three.js chrome-knot hero with pointer and scroll-responsive motion.
+- A cyberpunk-inspired graphite, coral, acid-yellow and cyan design system, with original cinematic artwork, a pointer- and scroll-responsive canvas layer, and compact angular controls. The visual centerpiece is generated original artwork, not copied from a game or Behance design.
 - Search, browse, categories, real listing cards, role details, saved job markers, filters and clear empty/loading/sign-in/error states.
 - Existing student login/signup, applications, profile, recruiter companies, posting and applicant-management routes preserved. Live listing access follows the existing server authentication requirement.
 - No fabricated job listings or applicant counts. Saved job identifiers stay in the local browser.
@@ -26,4 +26,4 @@ For frontend-only development, run `npm run dev --prefix frontend`. Set `VITE_AP
 
 ## Design approach
 
-IshanX One-Take (#4) inspired the opening scene and cinematic type and layered transitions; Depth-Charge (#5) inspired the 3D sculpture and energetic landing layout. The interface remains a conventional usable application, with no pinned scroll-jacking. The original API and routing contracts are retained.
+IshanX One-Take (#4) inspired the short continuous pinned prologue, kinetic type, graded art, scroll-driven motion, and layered transitions. The app adapts that technique rather than forcing a long cinematic scroll film: search remains immediately available, normal navigation is retained, and on mobile the hero scrolls normally. Users can pause ambient animation. The original API and routing contracts are retained.
