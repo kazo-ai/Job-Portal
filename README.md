@@ -6,7 +6,7 @@ A MERN career and recruitment portal built by Aindrayan Mitra (Kazo).
 
 ## What changed
 
-- A responsive cream-and-burgundy visual system and original Three.js career-path hero with pointer and scroll-responsive motion.
+- A responsive midnight, ultraviolet and electric-mint visual system and an original Three.js chrome-knot hero with pointer and scroll-responsive motion.
 - Search, browse, categories, real listing cards, role details, saved job markers, filters and clear empty/loading/sign-in/error states.
 - Existing student login/signup, applications, profile, recruiter companies, posting and applicant-management routes preserved. Live listing access follows the existing server authentication requirement.
 - No fabricated job listings or applicant counts. Saved job identifiers stay in the local browser.
@@ -26,4 +26,4 @@ For frontend-only development, run `npm run dev --prefix frontend`. Set `VITE_AP
 
 ## Design approach
 
-IshanX One-Take (#4) inspired the opening scene and subtle transitions; Depth-Charge (#5) inspired the 3D career sculpture and editorial landing layout. The interface remains a conventional usable application, with no pinned scroll-jacking. The original API and routing contracts are retained.
+IshanX One-Take (#4) inspired the opening scene and cinematic type and layered transitions; Depth-Charge (#5) inspired the 3D sculpture and energetic landing layout. The interface remains a conventional usable application, with no pinned scroll-jacking. The original API and routing contracts are retained.
