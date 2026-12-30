@@ -6,7 +6,7 @@ A MERN career and recruitment portal built by Aindrayan Mitra (Kazo).
 
 ## What changed
 
-- A cyberpunk-inspired graphite, coral, acid-yellow and cyan design system, with original cinematic artwork, a pointer- and scroll-responsive canvas layer, and compact angular controls. The visual centerpiece is generated original artwork, not copied from a game or Behance design.
+- A cyberpunk-inspired graphite, coral, acid-yellow and cyan design system, with original scarlet anime cyberpunk artwork, a pointer- and scroll-responsive canvas layer, and compact angular controls. The visual centerpiece is generated original artwork, not copied from a game or Behance design.
 - Search, browse, categories, real listing cards, role details, saved job markers, filters and clear empty/loading/sign-in/error states.
 - Existing student login/signup, applications, profile, recruiter companies, posting and applicant-management routes preserved. Live listing access follows the existing server authentication requirement.
 - No fabricated job listings or applicant counts. Saved job identifiers stay in the local browser.

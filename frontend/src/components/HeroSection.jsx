@@ -17,7 +17,7 @@ export default function HeroSection(){
   return <section className="film-track" ref={track} aria-labelledby="job-hero-heading">
     <div className="cyber-stage" ref={stage} data-paused={paused}>
       <div className="film-art" aria-hidden="true">
-        <img className="film-image" src={import.meta.env.BASE_URL+'career-city.jpg'} alt="" fetchPriority="high" decoding="async"/>
+        <img className="film-image" src={import.meta.env.BASE_URL+'career-scarlet.jpg'} alt="" fetchPriority="high" decoding="async"/>
         <div className="film-grade"/><div className="film-noise"/>
       </div>
       <canvas className="film-fx" ref={canvas} aria-hidden="true"/>
