@@ -3,7 +3,7 @@ import Navbar from '../shared/Navbar'
 import ApplicantsTable from './ApplicantsTable'
 import axios from 'axios';
 import { APPLICATION_API_END_POINT } from '@/utils/constant';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { setAllApplicants } from '@/redux/applicationSlice';
 
@@ -26,10 +26,10 @@ const Applicants = () => {
     return (
         <div>
             <Navbar />
-            <div className='max-w-7xl mx-auto'>
-                <h1 className='font-bold text-xl my-5'>Applicants {applicants?.applications?.length}</h1>
+            <main className='shell wl-admin-page'>
+                <Link className='text-link' to='/admin/jobs'>← Job postings</Link><div className='directory-heading mt-4'><h1>Applicants.</h1><p>{applicants?.applications?.length ?? 0} applications</p></div>
                 <ApplicantsTable />
-            </div>
+            </main>
         </div>
     )
 }

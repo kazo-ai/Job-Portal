@@ -12,9 +12,13 @@ import { setSingleCompany } from '@/redux/companySlice'
 
 const CompanyCreate = () => {
     const navigate = useNavigate();
-    const [companyName, setCompanyName] = useState();
+    const [companyName, setCompanyName] = useState("");
+    const [loading,setLoading] = useState(false);
     const dispatch = useDispatch();
-    const registerNewCompany = async () => {
+    const registerNewCompany = async (event) => {
+        event.preventDefault();
+        if(!companyName.trim()||loading)return;
+        setLoading(true);
         try {
             const res = await axios.post(`${COMPANY_API_END_POINT}/register`, {companyName}, {
                 headers:{
@@ -29,30 +33,30 @@ const CompanyCreate = () => {
                 navigate(`/admin/companies/${companyId}`);
             }
         } catch (error) {
-            console.log(error);
-        }
+            toast.error(error.response?.data?.message || "Unable to register company.");
+        } finally { setLoading(false); }
     }
     return (
         <div>
             <Navbar />
-            <div className='max-w-4xl mx-auto'>
-                <div className='my-10'>
-                    <h1 className='font-bold text-2xl'>Your Company Name</h1>
-                    <p className='text-gray-500'>What would you like to give your company name? you can change this later.</p>
+            <main className='shell wl-admin-page'><form className='wl-auth-form max-w-xl' onSubmit={registerNewCompany}>
+                <div className='mb-5'>
+                    <h1>Add a company.</h1>
+                    <p className='text-gray-500'>Enter your organization's name to create its recruitment profile.</p>
                 </div>
 
-                <Label>Company Name</Label>
+                <Label htmlFor="company-name">Company name</Label>
                 <Input
-                    type="text"
+                    id="company-name" type="text" required
                     className="my-2"
-                    placeholder="JobHunt, Microsoft etc."
+                    placeholder="Organization name"
                     onChange={(e) => setCompanyName(e.target.value)}
                 />
                 <div className='flex items-center gap-2 my-10'>
-                    <Button variant="outline" onClick={() => navigate("/admin/companies")}>Cancel</Button>
-                    <Button onClick={registerNewCompany}>Continue</Button>
+                    <Button type="button" variant="outline" onClick={() => navigate("/admin/companies")}>Cancel</Button>
+                    <Button type="submit" disabled={loading || !companyName.trim()}>{loading?"Creating…":"Continue"}</Button>
                 </div>
-            </div>
+            </form></main>
         </div>
     )
 }

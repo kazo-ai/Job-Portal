@@ -20,17 +20,18 @@ const AdminJobs = () => {
   return (
     <div>
       <Navbar />
-      <div className='max-w-6xl mx-auto my-10'>
+      <main className='shell wl-admin-page'>
+                <div className='directory-heading'><h1>Your job postings.</h1><p>Publish roles and manage the recruitment process.</p></div>
         <div className='flex items-center justify-between my-5'>
           <Input
             className="w-fit"
             placeholder="Filter by name, role"
             onChange={(e) => setInput(e.target.value)}
           />
-          <Button onClick={() => navigate("/admin/jobs/create")}>New Jobs</Button>
+          <Button onClick={() => navigate("/admin/jobs/create")}>Post a job</Button>
         </div>
         <AdminJobsTable />
-      </div>
+      </main>
     </div>
   )
 }

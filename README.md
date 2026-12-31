@@ -1,19 +1,20 @@
 # JobPortal
 
-A MERN career and recruitment portal built by Aindrayan Mitra (Kazo).
+A MERN career and recruitment application built by Aindrayan Mitra (Kazo).
 
 [Live application on Render](https://job-portal-l5rm.onrender.com/)
 
-## What changed
+## Experience
 
-- A cyberpunk-inspired graphite, coral, acid-yellow and cyan design system, with original scarlet anime cyberpunk artwork, a pointer- and scroll-responsive canvas layer, and compact angular controls. The visual centerpiece is generated original artwork, not copied from a game or Behance design.
-- Search, browse, categories, real listing cards, role details, saved job markers, filters and clear empty/loading/sign-in/error states.
-- Existing student login/signup, applications, profile, recruiter companies, posting and applicant-management routes preserved. Live listing access follows the existing server authentication requirement.
-- No fabricated job listings or applicant counts. Saved job identifiers stay in the local browser.
+- A warm graphite, copper, ivory and sage visual system with Geist and JetBrains Mono typography and original product-style career-index artwork.
+- Accessible Radix UI navigation, animated career-field switching with Framer Motion, subtle CSS motion, and reduced-motion support.
+- Search by role, company, skills or location. Filter by location and job type, sort by date or salary, and bookmark roles locally.
+- Student account sign-in, role details, applications, profile and recruiter company/job/applicant management use the existing API contracts.
+- Live listing access continues to require authentication on the existing server. The public homepage uses no invented job listings, statistics or employer testimonials.
 
 ## Run locally
 
-The backend is unchanged. Install dependencies and configure the environment variables required by the existing Express/MongoDB and Cloudinary setup. Do not commit credentials.
+Configure the existing backend's environment variables for MongoDB, authentication and Cloudinary. Do not commit secrets.
 
 ```sh
 npm install
@@ -22,8 +23,8 @@ npm run build --prefix frontend
 npm run dev
 ```
 
-For frontend-only development, run `npm run dev --prefix frontend`. Set `VITE_API_BASE` to an appropriately configured API origin when needed. Production continues to use the existing Render API.
+For frontend-only development, use `npm run dev --prefix frontend` and configure `VITE_API_BASE` if needed. The production frontend defaults to the existing Render API.
 
 ## Design approach
 
-IshanX One-Take (#4) inspired the short continuous pinned prologue, kinetic type, graded art, scroll-driven motion, and layered transitions. The app adapts that technique rather than forcing a long cinematic scroll film: search remains immediately available, normal navigation is retained, and on mobile the hero scrolls normally. Users can pause ambient animation. The original API and routing contracts are retained.
+The new UI adapts the original cinematic and tactile design ideas from the AgentMail design study and the Ishan One-Take / Depth-Charge approach into an original, practical recruitment workflow. Motion is concentrated in the search-index visual, field selector and interactive feedback.

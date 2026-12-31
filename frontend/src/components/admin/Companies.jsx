@@ -20,17 +20,18 @@ const Companies = () => {
     return (
         <div>
             <Navbar />
-            <div className='max-w-6xl mx-auto my-10'>
+            <main className='shell wl-admin-page'>
+                <div className='directory-heading'><h1>Your companies.</h1><p>Manage the organizations that publish your job listings.</p></div>
                 <div className='flex items-center justify-between my-5'>
                     <Input
                         className="w-fit"
                         placeholder="Filter by name"
                         onChange={(e) => setInput(e.target.value)}
                     />
-                    <Button onClick={() => navigate("/admin/companies/create")}>New Company</Button>
+                    <Button onClick={() => navigate("/admin/companies/create")}>Add company</Button>
                 </div>
                 <CompaniesTable/>
-            </div>
+            </main>
         </div>
     )
 }

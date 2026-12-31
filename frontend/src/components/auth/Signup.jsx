@@ -4,7 +4,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { RadioGroup } from '../ui/radio-group'
 import { Button } from '../ui/button'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import axios from 'axios'
 import { USER_API_END_POINT } from '@/utils/constant'
 import { toast } from 'sonner'
@@ -14,12 +14,13 @@ import { Loader2 } from 'lucide-react'
 
 const Signup = () => {
 
+    const [params] = useSearchParams();
     const [input, setInput] = useState({
         fullname: "",
         email: "",
         phoneNumber: "",
         password: "",
-        role: "",
+        role: params.get("role") === "recruiter" ? "recruiter" : "",
         file: ""
     });
     const {loading,user} = useSelector(store=>store.auth);
@@ -70,55 +71,55 @@ const Signup = () => {
     return (
         <div>
             <Navbar />
-            <div className='flex items-center justify-center max-w-7xl mx-auto'>
-                <form onSubmit={submitHandler} className='w-1/2 border border-gray-200 rounded-md p-4 my-10'>
-                    <h1 className='font-bold text-xl mb-5'>Sign Up</h1>
+            <div className='wl-auth-shell'>
+                <form onSubmit={submitHandler} className='wl-auth-form'>
+                    <h1>Create an account.</h1><p className='wl-auth-lead'>Join as a student or recruiter.</p>
                     <div className='my-2'>
-                        <Label>Full Name</Label>
+                        <Label htmlFor="signup-name">Full Name</Label>
                         <Input
                             type="text"
                             value={input.fullname}
-                            name="fullname" required autoComplete="name"
+                            id="signup-name" name="fullname" required autoComplete="name"
                             onChange={changeEventHandler}
                             placeholder="Name"
                         />
                     </div>
                     <div className='my-2'>
-                        <Label>Email</Label>
+                        <Label htmlFor="signup-email">Email</Label>
                         <Input
                             type="email"
                             value={input.email}
-                            name="email" required autoComplete="email"
+                            id="signup-email" name="email" required autoComplete="email"
                             onChange={changeEventHandler}
                             placeholder="Email"
                         />
                     </div>
                     <div className='my-2'>
-                        <Label>Phone Number</Label>
+                        <Label htmlFor="signup-phone">Phone Number</Label>
                         <Input
                             type="text"
                             value={input.phoneNumber}
-                            name="phoneNumber" required autoComplete="tel"
+                            id="signup-phone" name="phoneNumber" required autoComplete="tel"
                             onChange={changeEventHandler}
                             placeholder="Phone Number"
                         />
                     </div>
                     <div className='my-2'>
-                        <Label>Password</Label>
+                        <Label htmlFor="signup-password">Password</Label>
                         <Input
                             type="password"
                             value={input.password}
-                            name="password" required autoComplete="new-password"
+                            id="signup-password" name="password" required autoComplete="new-password"
                             onChange={changeEventHandler}
                             placeholder="Password"
                         />
                     </div>
-                    <div className='flex items-center justify-between'>
+                    <div className='wl-signup-options'>
                         <RadioGroup className="flex items-center gap-4 my-5">
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role" required
+                                    id="r1" name="role" required
                                     value="student"
                                     checked={input.role === 'student'}
                                     onChange={changeEventHandler}
@@ -129,7 +130,7 @@ const Signup = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role" required
+                                    id="r2" name="role" required
                                     value="recruiter"
                                     checked={input.role === 'recruiter'}
                                     onChange={changeEventHandler}
@@ -139,9 +140,9 @@ const Signup = () => {
                             </div>
                         </RadioGroup>
                         <div className='flex items-center gap-2'>
-                            <Label>Profile Picture</Label>
+                            <Label htmlFor="signup-photo">Profile picture</Label>
                             <Input
-                                accept="image/*"
+                                id="signup-photo" accept="image/*" required
                                 type="file"
                                 onChange={changeFileHandler}
                                 className="cursor-pointer"
@@ -149,9 +150,9 @@ const Signup = () => {
                         </div>
                     </div>
                     {
-                        loading ? <Button className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full my-4">Signup</Button>
+                        loading ? <Button disabled className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full my-4">Create account</Button>
                     }
-                    <span className='text-sm'>Already have an account? <Link to="/login" className='text-blue-600'>Login</Link></span>
+                    <span className='text-sm'>Already have an account? <Link to="/login" className='text-blue-600'>Sign in</Link></span>
                 </form>
             </div>
         </div>

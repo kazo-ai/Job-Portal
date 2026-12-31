@@ -10,10 +10,12 @@ import { JOB_API_END_POINT } from '@/utils/constant'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
+import useGetAllCompanies from '@/hooks/useGetAllCompanies'
 
-const companyArray = [];
+
 
 const PostJob = () => {
+    useGetAllCompanies();
     const [input, setInput] = useState({
         title: "",
         description: "",
@@ -34,8 +36,7 @@ const PostJob = () => {
     };
 
     const selectChangeHandler = (value) => {
-        const selectedCompany = companies.find((company)=> company.name.toLowerCase() === value);
-        setInput({...input, companyId:selectedCompany._id});
+        setInput({...input, companyId:value});
     };
 
     const submitHandler = async (e) => {
@@ -53,7 +54,7 @@ const PostJob = () => {
                 navigate("/admin/jobs");
             }
         } catch (error) {
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || "Could not post the role. Please try again.");
         } finally{
             setLoading(false);
         }
@@ -62,14 +63,15 @@ const PostJob = () => {
     return (
         <div>
             <Navbar />
-            <div className='flex items-center justify-center w-screen my-5'>
+            <div className='shell wl-admin-page'>
+                <div className='directory-heading mb-6'><h1>Post a job.</h1><p>Fill in the role details and publish it to your company.</p></div>
                 <form onSubmit = {submitHandler} className='p-8 max-w-4xl border border-gray-200 shadow-lg rounded-md'>
                     <div className='grid grid-cols-2 gap-2'>
                         <div>
                             <Label>Title</Label>
                             <Input
                                 type="text"
-                                name="title"
+                                name="title" required
                                 value={input.title}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -79,7 +81,7 @@ const PostJob = () => {
                             <Label>Description</Label>
                             <Input
                                 type="text"
-                                name="description"
+                                name="description" required
                                 value={input.description}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -89,7 +91,7 @@ const PostJob = () => {
                             <Label>Requirements</Label>
                             <Input
                                 type="text"
-                                name="requirements"
+                                name="requirements" required
                                 value={input.requirements}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -99,7 +101,7 @@ const PostJob = () => {
                             <Label>Salary</Label>
                             <Input
                                 type="text"
-                                name="salary"
+                                name="salary" required
                                 value={input.salary}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -109,7 +111,7 @@ const PostJob = () => {
                             <Label>Location</Label>
                             <Input
                                 type="text"
-                                name="location"
+                                name="location" required
                                 value={input.location}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -119,7 +121,7 @@ const PostJob = () => {
                             <Label>Job Type</Label>
                             <Input
                                 type="text"
-                                name="jobType"
+                                name="jobType" required
                                 value={input.jobType}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -129,7 +131,7 @@ const PostJob = () => {
                             <Label>Experience Level</Label>
                             <Input
                                 type="text"
-                                name="experienceLevel"
+                                name="experienceLevel" required
                                 value={input.experienceLevel}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -139,7 +141,7 @@ const PostJob = () => {
                             <Label>No of Position</Label>
                             <Input
                                 type="number"
-                                name="position"
+                                name="position" required
                                 value={input.position}
                                 onChange={changeEventHandler}
                                 className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
@@ -156,7 +158,7 @@ const PostJob = () => {
                                             {
                                                 companies.map((company) => {
                                                     return (
-                                                        <SelectItem value={company?.name?.toLowerCase()}>{company.name}</SelectItem>
+                                                        <SelectItem key={company._id} value={company._id}>{company.name}</SelectItem>
                                                     )
                                                 })
                                             }
@@ -168,7 +170,7 @@ const PostJob = () => {
                         }
                     </div> 
                     {
-                        loading ? <Button className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full my-4">Post New Job</Button>
+                        loading ? <Button disabled className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" disabled={!input.companyId} className="w-full my-4">Publish job</Button>
                     }
                     {
                         companies.length === 0 && <p className='text-xs text-red-600 font-bold text-center my-3'>*Please register a company first, before posting a jobs</p>

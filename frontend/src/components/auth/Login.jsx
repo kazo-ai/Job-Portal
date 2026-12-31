@@ -4,7 +4,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { RadioGroup } from '../ui/radio-group'
 import { Button } from '../ui/button'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import axios from 'axios'
 import { USER_API_END_POINT } from '@/utils/constant'
 import { toast } from 'sonner'
@@ -20,6 +20,8 @@ const Login = () => {
     });
     const { loading,user } = useSelector(store => store.auth);
     const navigate = useNavigate();
+    const location = useLocation();
+    const returnTo = typeof location.state?.returnTo === "string" && /^\/(jobs|browse|description|profile)(?:[/?]|$)/.test(location.state.returnTo) ? location.state.returnTo : "/";
     const dispatch = useDispatch();
 
     const changeEventHandler = (e) => {
@@ -38,7 +40,7 @@ const Login = () => {
             });
             if (res.data.success) {
                 dispatch(setUser(res.data.user));
-                navigate("/");
+                navigate(res.data.user.role === "recruiter" ? "/admin/companies" : returnTo);
                 toast.success(res.data.message);
             }
         } catch (error) {
@@ -50,19 +52,19 @@ const Login = () => {
     }
     useEffect(()=>{
         if(user){
-            navigate("/");
+            navigate(user.role === "recruiter" ? "/admin/companies" : returnTo);
         }
     },[])
     return (
         <div>
             <Navbar />
-            <div className='flex items-center justify-center max-w-7xl mx-auto'>
-                <form onSubmit={submitHandler} className='w-1/2 border border-gray-200 rounded-md p-4 my-10'>
-                    <h1 className='font-bold text-xl mb-5'>Login</h1>
+            <div className='wl-auth-shell'>
+                <form onSubmit={submitHandler} className='wl-auth-form'>
+                    <h1>Welcome back.</h1><p className='wl-auth-lead'>Sign in to manage your career or recruitment.</p>
                     <div className='my-2'>
-                        <Label>Email</Label>
+                        <Label htmlFor="login-email">Email</Label>
                         <Input
-                            type="email"
+                            id="login-email" type="email"
                             value={input.email}
                             name="email" required autoComplete="email"
                             onChange={changeEventHandler}
@@ -71,9 +73,9 @@ const Login = () => {
                     </div>
 
                     <div className='my-2'>
-                        <Label>Password</Label>
+                        <Label htmlFor="login-password">Password</Label>
                         <Input
-                            type="password"
+                            id="login-password" type="password"
                             value={input.password}
                             name="password" required autoComplete="current-password"
                             onChange={changeEventHandler}
@@ -85,7 +87,7 @@ const Login = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role" required
+                                    id="r1" name="role" required
                                     value="student"
                                     checked={input.role === 'student'}
                                     onChange={changeEventHandler}
@@ -96,7 +98,7 @@ const Login = () => {
                             <div className="flex items-center space-x-2">
                                 <Input
                                     type="radio"
-                                    name="role" required
+                                    id="r2" name="role" required
                                     value="recruiter"
                                     checked={input.role === 'recruiter'}
                                     onChange={changeEventHandler}
@@ -107,9 +109,9 @@ const Login = () => {
                         </RadioGroup>
                     </div>
                     {
-                        loading ? <Button className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full my-4">Login</Button>
+                        loading ? <Button disabled className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full my-4">Sign in</Button>
                     }
-                    <span className='text-sm'>Don't have an account? <Link to="/signup" className='text-blue-600'>Signup</Link></span>
+                    <span className='text-sm'>Don't have an account? <Link to="/signup" className='text-blue-600'>Create account</Link></span>
                 </form>
             </div>
         </div>
