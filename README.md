@@ -1,30 +1,108 @@
-# Workline
+<div align="center">
+  <img src="frontend/public/mark.svg" width="56" alt="Workline mark" />
+  <h1>Workline — Careers & Recruitment</h1>
+  <p><strong>Find the work that fits.</strong></p>
+  <p>A full-stack career platform connecting job seekers and recruiters through an original, copper-accented interface.</p>
+  <p><a href="https://job-portal-l5rm.onrender.com/"><strong>Explore Workline ↗</strong></a></p>
+</div>
 
-A MERN career and recruitment application built by Aindrayan Mitra (Kazo).
+![Original Workline career-index hero artwork in graphite and copper](frontend/public/workline-index.jpg)
 
-[Live application on Render](https://job-portal-l5rm.onrender.com/)
+*The original career-index artwork used on the current Workline landing page.*
 
-## Experience
+## Product overview
 
-- A warm graphite, copper, ivory and sage visual system with Geist and JetBrains Mono typography and original product-style career-index artwork.
-- Accessible Radix UI navigation, animated career-field switching with Framer Motion, subtle CSS motion, and reduced-motion support.
-- Search by role, company, skills or location. Filter by location and job type, sort by date or salary, and bookmark roles locally.
-- Student account sign-in, role details, applications, profile and recruiter company/job/applicant management use the existing API contracts.
-- Live listing access continues to require authentication on the existing server. The public homepage uses no invented job listings, statistics or employer testimonials.
+Workline combines job discovery, candidate applications and recruiter workflows in a MERN application. Its visual system pairs graphite, ivory, muted sage and copper with tactile artwork, animated field switching, accessible navigation and responsive layouts.
+
+| Job seekers | Recruiters |
+| --- | --- |
+| Create an account and manage a profile | Register and manage companies |
+| Search roles by title, skill, company or location | Create and manage job postings |
+| Filter by location and job type; sort by date or salary | View candidates and application details |
+| Bookmark roles locally and open job details | Review applicants through the existing management workflow |
+| Apply to jobs and track applications | Manage recruiter-specific account features |
+
+Live job data and protected workflows require authentication; the public landing page does not invent listings, employers or statistics. The Render service may take time to wake up after inactivity.
+
+## Technology
+
+| Layer | Tools |
+| --- | --- |
+| Frontend | React, Vite, React Router, Tailwind CSS |
+| Design & motion | Framer Motion, Radix UI, Lucide, Three.js |
+| State & networking | Redux Toolkit, Redux Persist, Axios |
+| Backend | Node.js, Express, MongoDB, Mongoose |
+| Authentication & files | JWT, bcrypt, cookies, Multer, Cloudinary |
+| Hosting | Render (Express serves the Vite production build) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Job seeker / recruiter] --> F[React application]
+  F -->|REST API + cookies| A[Express API]
+  A -->|Mongoose| D[(MongoDB)]
+  A -->|Media uploads| C[Cloudinary]
+```
+
+The server exposes user, company, job and application routes under `/api/v1`. Saved roles are stored in the browser; persisted profiles and application records use the backend.
 
 ## Run locally
 
-Configure the existing backend's environment variables for MongoDB, authentication and Cloudinary. Do not commit secrets.
+Install a supported Node.js version (Node 22 recommended) and configure a MongoDB database and Cloudinary account for upload features.
 
-```sh
+```bash
+git clone https://github.com/kazo-ai/Job-Portal.git
+cd Job-Portal
 npm install
 npm install --prefix frontend
+```
+
+Create a root `.env` file using your own configuration (placeholders only):
+
+```dotenv
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+SECRET_KEY=your_secure_jwt_secret
+CLOUD_NAME=your_cloudinary_cloud_name
+API_KEY=your_cloudinary_api_key
+API_SECRET=your_cloudinary_api_secret
+```
+
+Create `frontend/.env.local` for a same-origin local production build:
+
+```dotenv
+VITE_API_BASE=http://localhost:3000
+```
+
+Then build the frontend and start Express from the repository root:
+
+```bash
 npm run build --prefix frontend
 npm run dev
 ```
 
-For frontend-only development, use `npm run dev --prefix frontend` and configure `VITE_API_BASE` if needed. The production frontend defaults to the existing Render API.
+Open <http://localhost:3000/>. The production frontend defaults to the Render API if `VITE_API_BASE` is omitted. For a separate Vite development server, configure the backend CORS origin and cookie behavior for your local frontend. Never commit `.env` files, real tokens or cloud credentials.
 
-## Design approach
+## Repository layout
 
-The new UI adapts the original cinematic and tactile design ideas from the AgentMail design study and the Ishan One-Take / Depth-Charge approach into an original, practical recruitment workflow. Motion is concentrated in the search-index visual, field selector and interactive feedback.
+```text
+backend/
+  controllers/   Account, company, job and application logic
+  middlewares/    Authentication and upload handling
+  models/         Mongoose schemas
+  routes/         API routing
+  utils/          Database and storage integrations
+  index.js        Express server
+frontend/
+  public/         Branding and original artwork
+  src/            UI, page components, state and API configuration
+package.json      Root backend and production build commands
+```
+
+## Design decisions
+
+Motion is concentrated in the landing experience and interactive feedback, with reduced-motion support. Recruiting interfaces remain practical: compact controls, clear information hierarchy, accessible components and familiar account flows. The frontend redesign works with the existing backend contracts.
+
+---
+Built by [Aindrayan Mitra (Kazo)](https://github.com/kazo-ai).
