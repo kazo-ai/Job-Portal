@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { ArrowUpRight, Layers3, Menu, X, LogOut, UserRound, Bookmark } from 'lucide-react';
+import { ArrowUpRight, Menu, X, LogOut, UserRound, Bookmark } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar';
@@ -23,7 +23,7 @@ export default function Navbar(){
       if(res.data.success){dispatch(setUser(null));dispatch(setAllJobs([]));dispatch(setSearchedQuery(''));setOpen(false);navigate('/');toast.success(res.data.message);}
     }catch(error){toast.error(error.response?.data?.message||'Unable to sign out. Please try again.');}
   }
-  function brand(){return <Link to={recruiter?'/admin/companies':'/'} className="jp-brand" onClick={()=>setOpen(false)}><span className="jp-logo"><Layers3 size={20} strokeWidth={1.8}/></span>JobPortal<span className="brand-point">.</span></Link>}
+  function brand(){return <Link to={recruiter?'/admin/companies':'/'} className="jp-brand" onClick={()=>setOpen(false)}><img className="jp-logo" src="/mark.svg" alt="" width="30" height="30"/>Workline<span className="brand-point">.</span></Link>}
   return <header className="jp-nav"><div className="shell nav-inner">
     {brand()}<nav className="jp-navlinks" aria-label="Primary navigation">{links.map(([to,label])=><NavLink key={to} end={to==='/'} to={to}>{label}</NavLink>)}</nav>
     <div className="nav-actions">

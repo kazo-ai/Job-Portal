@@ -1,4 +1,4 @@
-# JobPortal
+# Workline
 
 A MERN career and recruitment application built by Aindrayan Mitra (Kazo).
 
